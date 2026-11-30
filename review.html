@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leave a Review | SGRE Solutions</title>
+  <meta name="description" content="Sold land to SGRE Solutions? Share your experience. Reviews are published after we approve them." />
+  <meta name="theme-color" content="#0f1a14" />
+  <link rel="canonical" href="https://sgresolutions.com/review.html" />
+  <meta property="og:title" content="Leave a Review | SGRE Solutions" />
+  <meta property="og:description" content="Sold land to SGRE Solutions? Share your experience." />
+  <meta property="og:url" content="https://sgresolutions.com/review.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sgresolutions.com/logo.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1a14;
+      --bg-soft: #16241c;
+      --card: #1c2e24;
+      --line: rgba(255,255,255,0.08);
+      --text: #f4f7f5;
+      --muted: #a8b7ae;
+      --accent: #3ecf8e;
+      --accent-dark: #2aa86f;
+      --gold: #e8c547;
+      --white: #fff;
+      --radius: 18px;
+      --shadow: 0 22px 50px rgba(0,0,0,0.38);
+      --shadow-soft: 0 10px 28px rgba(0,0,0,0.22);
+      --max: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(10,18,14,.55) 0%, rgba(10,18,14,.72) 45%, rgba(10,18,14,.88) 100%),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=80")
+          center / cover no-repeat fixed;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(62,207,142,.12), transparent 45%),
+        radial-gradient(ellipse at 85% 10%, rgba(232,197,71,.08), transparent 40%);
+      pointer-events: none;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .78rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .eyebrow .dot {
+      width: .45rem; height: .45rem; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(62,207,142,.2);
+    }
+    h1, h2, h3 { line-height: 1.15; font-weight: 700; }
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.6rem, 5.4vw, 4rem);
+      font-weight: 400; letter-spacing: -0.025em;
+    }
+    h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 400; letter-spacing: -0.02em;
+    }
+    h3 { font-size: 1.12rem; letter-spacing: -0.01em; }
+    .muted { color: var(--muted); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      background: var(--accent); color: #062016; font-weight: 700;
+      padding: .95rem 1.45rem; border-radius: 999px; border: none;
+      cursor: pointer; transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+      font-size: 1rem; box-shadow: 0 10px 22px rgba(62,207,142,.22);
+    }
+    .btn:hover { background: #55dba0; transform: translateY(-1px); box-shadow: 0 14px 28px rgba(62,207,142,.3); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: .7; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--line); box-shadow: none;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.05); transform: none; box-shadow: none; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(10,18,14,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .85rem 0; gap: .85rem;
+    }
+    .logo {
+      display: flex; align-items: center; gap: .65rem; font-weight: 700;
+      letter-spacing: -0.02em; flex-shrink: 0;
+    }
+    .logo-img { height: 56px; width: 56px; display: block; }
+    @media (max-width: 480px) { .logo-img { height: 44px; width: 44px; } }
+    .nav-links { display: flex; gap: 1.2rem; align-items: center; color: var(--muted); font-size: .93rem; }
+    .nav-links a { transition: color .15s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { display: none; }
+    .nav-phone {
+      color: var(--gold); font-weight: 700; white-space: nowrap; font-size: .95rem;
+      display: inline-flex; align-items: center; gap: .4rem;
+    }
+    .nav-phone svg { width: 16px; height: 16px; flex-shrink: 0; }
+    @media (min-width: 800px) {
+      .nav-cta { display: inline-flex; }
+      .nav-links { display: flex; }
+    }
+    @media (max-width: 799px) {
+      .nav-links { display: none; }
+      .nav-cta { display: inline-flex; padding: .65rem 1rem; font-size: .88rem; }
+    }
+    @media (max-width: 640px) {
+      .nav-phone span { display: none; }
+      .nav-phone { font-size: 1.05rem; }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; padding: 4.25rem 0 4.5rem; overflow: hidden;
+      background:
+        linear-gradient(105deg, rgba(10,18,14,.82) 0%, rgba(10,18,14,.58) 48%, rgba(10,18,14,.38) 100%),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=80")
+          center 40% / cover no-repeat;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      position: relative;
+      display: grid; gap: 2.75rem; align-items: start;
+    }
+    @media (min-width: 920px) {
+      .hero-grid { grid-template-columns: 1.08fr .92fr; gap: 3.25rem; align-items: center; }
+    }
+    .hero-copy p.lead {
+      margin-top: 1.1rem; font-size: 1.18rem; color: var(--muted); max-width: 36rem; line-height: 1.65;
+    }
+    .hero-phone { margin-top: 1.05rem; }
+    .hero-phone a { color: var(--accent); font-weight: 600; }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .7rem;
+      margin-top: 1.85rem;
+    }
+    @media (min-width: 640px) {
+      .trust-row { grid-template-columns: repeat(4, 1fr); }
+    }
+    .trust-item {
+      display: flex; flex-direction: column; align-items: flex-start; gap: .45rem;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: .9rem .85rem;
+      font-weight: 600;
+      font-size: .88rem;
+      line-height: 1.3;
+      box-shadow: var(--shadow-soft);
+    }
+    .trust-item svg { color: var(--accent); width: 20px; height: 20px; }
+    .trust-item span { color: var(--text); }
+
+    /* Form card */
+    .form-card {
+      background: linear-gradient(180deg, rgba(34,56,44,.96), rgba(24,40,32,.98));
+      border: 1px solid rgba(62,207,142,.22);
+      border-radius: 24px;
+      padding: 1.7rem 1.55rem 1.5rem;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .form-card::before {
+      content: "";
+      position: absolute; left: 1.4rem; right: 1.4rem; top: 0; height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+    }
+    .form-card h3 {
+      margin-bottom: .3rem;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.7rem; font-weight: 400; letter-spacing: -0.02em;
+    }
+    .form-card .sub { color: var(--muted); font-size: .94rem; margin-bottom: 1.2rem; }
+    form { display: grid; gap: .8rem; }
+    label { font-size: .8rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: .35rem; }
+    input, select, textarea {
+      width: 100%; background: rgba(0,0,0,.28); border: 1px solid var(--line);
+      color: var(--text); border-radius: 12px; padding: .85rem .95rem; font: inherit;
+      outline: none; transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    input::placeholder, textarea::placeholder { color: rgba(168,183,174,.62); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(62,207,142,.18);
+    }
+    option { background: #1c2e24; color: var(--text); }
+    textarea { min-height: 92px; resize: vertical; }
+    .form-row { display: grid; gap: .8rem; }
+    @media (min-width: 560px) { .form-row.two { grid-template-columns: 1fr 1fr; } }
+    .form-note { font-size: .78rem; color: var(--muted); text-align: center; margin-top: .15rem; }
+    .form-success {
+      display: none; text-align: center; padding: 1.7rem .5rem;
+    }
+    .form-success.show { display: block; }
+    .form-success .check {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: rgba(62,207,142,.14); color: var(--accent);
+      display: grid; place-items: center; margin: 0 auto .85rem;
+    }
+    form.hide { display: none; }
+    .form-error { display: none; color: #ffb4a8; font-size: .85rem; text-align: center; margin-top: .15rem; }
+    .form-error a { color: var(--gold); font-weight: 600; }
+    .honeypot {
+      position: absolute !important;
+      left: -9999px !important;
+      width: 1px; height: 1px; overflow: hidden;
+    }
+
+    section { padding: 4.75rem 0; }
+    .section-head { max-width: 40rem; margin-bottom: 2.15rem; }
+    .section-head h2 { margin-top: .65rem; }
+    .section-head p { margin-top: .8rem; color: var(--muted); }
+
+    /* Benefits */
+    .benefits {
+      display: grid; gap: 1.1rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 700px) { .benefits { grid-template-columns: repeat(3, 1fr); } }
+    .benefit {
+      background: rgba(22,36,28,.82); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 1.5rem; backdrop-filter: blur(8px);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      box-shadow: var(--shadow-soft);
+    }
+    .benefit:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(62,207,142,.3); }
+    .benefit .icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(62,207,142,.12); color: var(--accent);
+      display: grid; place-items: center; margin-bottom: 1rem;
+    }
+    .benefit .icon svg { width: 22px; height: 22px; }
+    .benefit p { color: var(--muted); margin-top: .5rem; font-size: .96rem; }
+
+    /* Steps */
+    .steps { display: grid; gap: 1.1rem; position: relative; }
+    @media (min-width: 800px) {
+      .steps { grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+      .steps::before {
+        content: "";
+        position: absolute;
+        top: 1.7rem;
+        left: 14%;
+        right: 14%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(62,207,142,.4), transparent);
+        z-index: 0;
+      }
+    }
+    .step {
+      position: relative; z-index: 1;
+      background: rgba(28,46,36,.88); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 1.6rem 1.45rem; backdrop-filter: blur(8px);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      box-shadow: var(--shadow-soft);
+    }
+    .step:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(62,207,142,.3); }
+    .step-num {
+      width: 2.15rem; height: 2.15rem; border-radius: 50%;
+      background: var(--accent); color: #062016; font-weight: 800;
+      display: grid; place-items: center; margin-bottom: 1.05rem;
+      box-shadow: 0 0 0 6px rgba(15,26,20,.9), 0 8px 16px rgba(62,207,142,.25);
+    }
+    .step p { color: var(--muted); margin-top: .55rem; font-size: .96rem; }
+
+    /* Situations */
+    .chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .chip {
+      background: rgba(255,255,255,.04); border: 1px solid var(--line);
+      border-radius: 999px; padding: .55rem 1rem; font-size: .92rem; color: var(--muted);
+      transition: border-color .15s ease, color .15s ease, background .15s ease;
+    }
+    .chip:hover { border-color: rgba(62,207,142,.3); color: var(--text); background: rgba(62,207,142,.08); }
+
+    /* About / team */
+    .about-grid { display: grid; gap: 2.2rem; align-items: start; }
+    @media (min-width: 860px) {
+      .about-grid { grid-template-columns: 1.1fr .9fr; }
+    }
+    .about-logo { display: block; height: 150px; width: auto; max-width: 100%; margin-bottom: 1.1rem; }
+    .about-card {
+      background: linear-gradient(160deg, #243a2f, var(--bg-soft));
+      border: 1px solid var(--line); border-radius: 22px; padding: 1.8rem 1.6rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .about-card h3 {
+      margin-bottom: 1.1rem;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.6rem; font-weight: 400;
+    }
+    .team { display: grid; gap: .8rem; }
+    .person {
+      display: flex; gap: 1rem; align-items: center;
+      background: rgba(15,26,20,.45); border: 1px solid var(--line);
+      border-radius: 14px; padding: .9rem 1rem;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .person:hover { border-color: rgba(62,207,142,.28); background: rgba(15,26,20,.6); }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(145deg, #3ecf8e, #1f6b4a);
+      display: grid; place-items: center; font-weight: 800; color: #062016;
+      flex-shrink: 0;
+    }
+    .person strong { display: block; }
+    .person span { color: var(--muted); font-size: .9rem; }
+
+    /* Compare */
+    .compare {
+      overflow-x: auto; border-radius: var(--radius);
+      border: 1px solid var(--line); background: var(--bg-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { padding: 1.05rem 1.15rem; text-align: left; border-bottom: 1px solid var(--line); font-size: .95rem; }
+    th { color: var(--muted); font-weight: 600; background: rgba(0,0,0,.2); }
+    td:nth-child(2) { color: var(--accent); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+
+    /* FAQ */
+    .faq { display: grid; gap: .7rem; max-width: 760px; }
+    details {
+      background: var(--bg-soft); border: 1px solid var(--line);
+      border-radius: 14px; padding: 1.05rem 1.2rem;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    details:hover, details[open] { border-color: rgba(62,207,142,.3); }
+    details[open] { box-shadow: var(--shadow-soft); }
+    summary {
+      cursor: pointer; font-weight: 600; list-style: none;
+      display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+"; color: var(--accent); font-size: 1.35rem; font-weight: 400;
+      line-height: 1; flex-shrink: 0;
+    }
+    details[open] summary::after { content: "–"; }
+    details p { margin-top: .8rem; color: var(--muted); }
+
+    /* CTA */
+    .cta-band {
+      background: linear-gradient(135deg, rgba(31,74,53,.94), rgba(22,53,38,.92) 55%, rgba(15,26,20,.9));
+      border: 1px solid rgba(62,207,142,.25);
+      border-radius: 24px; padding: 3rem 1.75rem; text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .cta-band p { color: var(--muted); margin: .9rem auto 1.5rem; max-width: 34rem; }
+    .cta-band .btn { min-width: 12rem; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 3rem 0 1.5rem;
+      color: var(--muted); font-size: .92rem;
+      background: rgba(10,18,14,.55);
+    }
+    .footer-grid {
+      display: grid; gap: 2rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 760px) {
+      .footer-grid { grid-template-columns: 1.3fr .9fr .9fr; gap: 2.5rem; align-items: start; }
+    }
+    .footer-brand { display: flex; gap: .9rem; align-items: center; }
+    .footer-logo { height: 84px; width: auto; flex-shrink: 0; }
+    .footer-brand strong { color: var(--text); display: block; font-size: 1.05rem; }
+    .footer-col h3 {
+      color: var(--text); font-size: .78rem; letter-spacing: .08em;
+      text-transform: uppercase; font-weight: 700; margin-bottom: .85rem;
+    }
+    .footer-col a, .footer-col p { display: block; margin-top: .4rem; }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom {
+      margin-top: 2.2rem; padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: .75rem 1.25rem;
+      justify-content: space-between; align-items: center;
+      font-size: .85rem;
+    }
+    .footer-bottom a:hover { color: var(--text); }
+    .soft-band { background: rgba(22,36,28,.72); border-block: 1px solid var(--line); backdrop-filter: blur(6px); }
+    .bought-grid { display: grid; gap: 1rem; align-items: start; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .bought {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.45rem; border-top: 3px solid var(--gold);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      box-shadow: var(--shadow-soft);
+    }
+    .bought:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(232,197,71,.45); }
+    .bought .tag {
+      display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent); background: rgba(62,207,142,.12);
+      padding: .25rem .6rem; border-radius: 999px;
+    }
+    .bought h3 { margin-top: .8rem; }
+    .bought p { color: var(--muted); margin-top: .35rem; }
+
+    /* Areas we buy + state landing pages */
+    .area-copy { max-width: 760px; }
+    .area-copy p { color: var(--muted); margin-top: 1rem; line-height: 1.7; }
+    .area-copy h2 { margin-top: 2.2rem; }
+    .area-copy ul { color: var(--muted); margin-top: .85rem; padding-left: 1.2rem; }
+    .area-copy li { margin-top: .45rem; line-height: 1.65; }
+    .breadcrumb { color: var(--muted); font-size: .9rem; margin-bottom: .95rem; }
+    .breadcrumb a { color: var(--accent); font-weight: 600; }
+    .breadcrumb span { opacity: .7; }
+    .areas-grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .area-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.5rem; border-top: 3px solid var(--accent); display: block;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      box-shadow: var(--shadow-soft);
+    }
+    .area-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(62,207,142,.4); }
+    .area-card h3 { margin-top: .3rem; }
+    .area-card p { color: var(--muted); margin-top: .45rem; }
+    .area-card .go { display: inline-block; margin-top: .9rem; color: var(--accent); font-weight: 700; font-size: .92rem; }
+    .other-areas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+    .other-areas a {
+      display: inline-flex; align-items: center;
+      background: rgba(62,207,142,.12); color: var(--text);
+      border: 1px solid rgba(62,207,142,.25);
+      padding: .55rem 1rem; border-radius: 999px; font-weight: 600; font-size: .92rem;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .other-areas a:hover { background: rgba(62,207,142,.2); transform: translateY(-1px); }
+
+    /* Reviews */
+    .reviews-grid[hidden], .reviews-empty[hidden] { display: none; }
+    .reviews-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .review-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.45rem; border-top: 3px solid var(--accent); box-shadow: var(--shadow-soft);
+      display: flex; flex-direction: column; gap: .7rem;
+    }
+    .review-card .stars, .reviews-empty .stars { color: var(--gold); letter-spacing: .12em; font-size: 1.05rem; line-height: 1; }
+    .review-card .stars .off { color: rgba(255,255,255,.18); }
+    .review-card blockquote { color: var(--text); font-size: .98rem; line-height: 1.65; }
+    .review-card .who { margin-top: auto; color: var(--muted); font-size: .88rem; }
+    .review-card .who strong { color: var(--text); display: block; font-size: .95rem; }
+    .reviews-empty {
+      background: var(--card); border: 1px dashed rgba(62,207,142,.35); border-radius: var(--radius);
+      padding: 2rem 1.5rem; text-align: center; box-shadow: var(--shadow-soft);
+    }
+    .reviews-empty h3 { margin-top: .5rem; font-family: "Instrument Serif", Georgia, serif; font-size: 1.6rem; font-weight: 400; }
+    .reviews-empty p { color: var(--muted); margin: .5rem auto 0; max-width: 32rem; }
+    .reviews-cta { margin-top: 1.6rem; text-align: center; }
+
+    /* Review page */
+    .review-page { padding: 3rem 0 4rem; }
+    .review-wrap { width: min(100% - 2rem, 640px); margin-inline: auto; }
+    .review-intro { margin-bottom: 1.6rem; text-align: center; }
+    .review-intro h1 { margin-top: .8rem; font-size: clamp(2.2rem, 7vw, 3.2rem); }
+    .review-intro p { margin-top: .8rem; color: var(--muted); }
+    .req { color: var(--gold); }
+    .star-rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: .15rem; }
+    .star-rating input {
+      position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; pointer-events: none;
+    }
+    .star-rating label {
+      margin: 0; cursor: pointer; font-size: 2.4rem; line-height: 1; padding: .1rem .2rem;
+      color: rgba(255,255,255,.2); transition: color .12s ease, transform .12s ease;
+    }
+    .star-rating label:hover, .star-rating label:hover ~ label,
+    .star-rating input:checked ~ label { color: var(--gold); }
+    .star-rating label:hover { transform: scale(1.08); }
+    .star-rating input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .consent { display: flex; gap: .7rem; align-items: flex-start; }
+    .consent input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; flex-shrink: 0; accent-color: var(--accent); }
+    .consent label { margin: 0; font-size: .88rem; font-weight: 400; line-height: 1.5; }
+    .field-hint { font-size: .78rem; color: var(--muted); margin-top: .3rem; }
+    .back-link { display: inline-block; margin-top: 1.4rem; color: var(--accent); font-weight: 600; }
+    .review-footer { border-top: 1px solid var(--line); padding: 1.6rem 0; text-align: center; color: var(--muted); font-size: .88rem; background: rgba(10,18,14,.55); }
+    @media (max-width: 480px) {
+      .form-card { padding: 1.5rem 1.15rem 1.3rem; }
+      .star-rating label { font-size: 2.8rem; }
+      input, select, textarea { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="./">
+        <img class="logo-img" src="logo-3d-icon.png" alt="SGRE Solutions LLC logo" width="56" height="56">
+        <span>SGRE Solutions</span>
+      </a>
+      <a class="btn btn-ghost nav-cta" href="./#reviews" style="padding:.65rem 1rem;font-size:.88rem;">Back to site</a>
+    </div>
+  </header>
+
+  <main class="review-page">
+    <div class="review-wrap">
+      <div class="review-intro">
+        <span class="eyebrow"><span class="dot"></span> Seller reviews</span>
+        <h1>Tell us how it went</h1>
+        <p>Sold land to SGRE Solutions? We&rsquo;d love your honest feedback. Reviews are published only after we approve them.</p>
+      </div>
+
+      <div class="form-card" id="review-card">
+        <h3>Leave a review</h3>
+        <p class="sub">It only takes a minute.</p>
+        <form id="review-form" action="https://formsubmit.co/sgresolutions1@gmail.com" method="post">
+          <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="_subject" value="New seller review - approve?" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://sgresolutions.com/review.html?thanks=1" />
+          <input type="hidden" name="page" id="review-page" value="" />
+          <div class="form-row two">
+            <div>
+              <label for="first_name">First name <span class="req">*</span></label>
+              <input id="first_name" name="first_name" required maxlength="40" placeholder="Jane" autocomplete="given-name" />
+            </div>
+            <div>
+              <label for="last_initial">Last initial <span class="req">*</span></label>
+              <input id="last_initial" name="last_initial" required maxlength="1" placeholder="S" autocomplete="off" />
+            </div>
+          </div>
+          <div class="form-row two">
+            <div>
+              <label for="county">Property county <span class="req">*</span></label>
+              <input id="county" name="county" required maxlength="60" placeholder="e.g. Marion County" />
+            </div>
+            <div>
+              <label for="state">State <span class="req">*</span></label>
+              <input id="state" name="state" required maxlength="30" placeholder="e.g. FL" autocomplete="address-level1" />
+            </div>
+          </div>
+          <div>
+            <label id="rating-label">Your rating <span class="req">*</span></label>
+            <div class="star-rating" role="radiogroup" aria-labelledby="rating-label">
+              <input type="radio" id="star5" name="rating" value="5" required /><label for="star5" title="5 stars" aria-label="5 stars">&#9733;</label>
+              <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="4 stars" aria-label="4 stars">&#9733;</label>
+              <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="3 stars" aria-label="3 stars">&#9733;</label>
+              <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="2 stars" aria-label="2 stars">&#9733;</label>
+              <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="1 star" aria-label="1 star">&#9733;</label>
+            </div>
+          </div>
+          <div>
+            <label for="review">Your review <span class="req">*</span></label>
+            <textarea id="review" name="review" required minlength="10" maxlength="1200" style="min-height:130px;" placeholder="What was it like selling your land to us?"></textarea>
+          </div>
+          <div>
+            <label for="email">Email (optional)</label>
+            <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" />
+            <p class="field-hint">Never published. Only used if we need to follow up.</p>
+          </div>
+          <div class="consent">
+            <input id="consent" name="consent" type="checkbox" value="Yes - OK to publish" required />
+            <label for="consent">I agree that SGRE Solutions may publish my review, first name, last initial, and property county/state on its website. <span class="req">*</span></label>
+          </div>
+          <button class="btn" type="submit" style="width:100%;">Submit my review</button>
+          <p class="form-error" id="form-error">Something went wrong. Please email <a href="mailto:sgresolutions1@gmail.com">sgresolutions1@gmail.com</a> or call <a href="tel:+17863823874">(786) 382-3874</a>.</p>
+          <p class="form-note">Your review appears on our site only after we approve it.</p>
+        </form>
+        <div class="form-success" id="form-success">
+          <div class="check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3>Thanks!</h3>
+          <p class="muted" style="margin-top:.5rem;">Thanks! Your review will appear after we approve it.</p>
+          <a class="back-link" href="./#reviews">Back to SGRE Solutions &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="review-footer">
+    <div class="wrap">&copy; 2026 SGRE Solutions LLC &middot; <a href="./" style="color:var(--accent);">sgresolutions.com</a></div>
+  </footer>
+
+  <script>
+    (function () {
+      var FORMSUBMIT_URL = "https://formsubmit.co/ajax/sgresolutions1@gmail.com";
+      var form = document.getElementById("review-form");
+      var success = document.getElementById("form-success");
+      function showSuccess() {
+        form.classList.add("hide");
+        success.classList.add("show");
+      }
+      if (/[?&]thanks=1/.test(location.search)) { showSuccess(); return; }
+      var pageField = document.getElementById("review-page");
+      if (pageField) pageField.value = location.href;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        var honey = form.querySelector('[name="_honey"]');
+        if (honey && honey.value) { showSuccess(); return; }
+        var data = {};
+        new FormData(form).forEach(function (v, k) {
+          if (k !== "_honey" && k !== "_next") data[k] = v;
+        });
+        data.last_initial = (data.last_initial || "").trim().toUpperCase().charAt(0);
+        data.display_name = (data.first_name || "").trim() + " " + data.last_initial + ".";
+        data.location = (data.county || "").trim() + ", " + (data.state || "").trim();
+        data.page = location.href;
+        btn.disabled = true;
+        btn.textContent = "Sending\u2026";
+        fetch(FORMSUBMIT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(data)
+        })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            if (!res.ok || res.j.success === false || res.j.success === "false") throw new Error("formsubmit");
+            showSuccess();
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = "Submit my review";
+            document.getElementById("form-error").style.display = "block";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
