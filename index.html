@@ -463,6 +463,27 @@
       transition: background .15s ease, transform .15s ease;
     }
     .other-areas a:hover { background: rgba(62,207,142,.2); transform: translateY(-1px); }
+
+    /* Reviews */
+    .reviews-grid[hidden], .reviews-empty[hidden] { display: none; }
+    .reviews-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .review-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.45rem; border-top: 3px solid var(--accent); box-shadow: var(--shadow-soft);
+      display: flex; flex-direction: column; gap: .7rem;
+    }
+    .review-card .stars, .reviews-empty .stars { color: var(--gold); letter-spacing: .12em; font-size: 1.05rem; line-height: 1; }
+    .review-card .stars .off { color: rgba(255,255,255,.18); }
+    .review-card blockquote { color: var(--text); font-size: .98rem; line-height: 1.65; }
+    .review-card .who { margin-top: auto; color: var(--muted); font-size: .88rem; }
+    .review-card .who strong { color: var(--text); display: block; font-size: .95rem; }
+    .reviews-empty {
+      background: var(--card); border: 1px dashed rgba(62,207,142,.35); border-radius: var(--radius);
+      padding: 2rem 1.5rem; text-align: center; box-shadow: var(--shadow-soft);
+    }
+    .reviews-empty h3 { margin-top: .5rem; font-family: "Instrument Serif", Georgia, serif; font-size: 1.6rem; font-weight: 400; }
+    .reviews-empty p { color: var(--muted); margin: .5rem auto 0; max-width: 32rem; }
+    .reviews-cta { margin-top: 1.6rem; text-align: center; }
   </style>
   <script type="application/ld+json">
   {
@@ -551,6 +572,7 @@
         <a href="#about">About</a>
         <a href="#areas">Areas we buy</a>
         <a href="#bought">Recently bought</a>
+        <a href="#reviews">Reviews</a>
         <a href="#compare">Compare</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -919,6 +941,25 @@
       </div>
     </section>
 
+    <section id="reviews">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow"><span class="dot"></span> Reviews</span>
+          <h2>What Sellers Say</h2>
+          <p>Real feedback from landowners who sold to us.</p>
+        </div>
+        <div class="reviews-grid" id="reviews-list" hidden></div>
+        <div class="reviews-empty" id="reviews-empty">
+          <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <h3>Be the first to share your experience</h3>
+          <p>No reviews yet. If you&rsquo;ve sold land to us, we&rsquo;d love to hear how it went.</p>
+        </div>
+        <div class="reviews-cta">
+          <a class="btn" href="review.html">Sold to us? Leave a review</a>
+        </div>
+      </div>
+    </section>
+
     <section id="compare" class="soft-band">
       <div class="wrap">
         <div class="section-head">
@@ -1110,6 +1151,49 @@
         })
         .catch(fail);
     });
+  </script>
+  <script>
+    // Approved reviews live in reviews.json (see README). Empty array = "be the first" state.
+    (function () {
+      var list = document.getElementById("reviews-list");
+      var empty = document.getElementById("reviews-empty");
+      if (!list || !empty || !window.fetch) return;
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+      fetch("reviews.json", { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw new Error("reviews"); return r.json(); })
+        .then(function (reviews) {
+          if (!Array.isArray(reviews)) return;
+          var shown = 0;
+          reviews.forEach(function (rv) {
+            if (!rv || !rv.text || !rv.name) return;
+            var rating = Math.max(1, Math.min(5, parseInt(rv.rating, 10) || 5));
+            var card = el("article", "review-card");
+            var stars = el("div", "stars");
+            stars.setAttribute("role", "img");
+            stars.setAttribute("aria-label", rating + " out of 5 stars");
+            for (var i = 1; i <= 5; i++) {
+              var st = el("span", i <= rating ? "" : "off", "\u2605");
+              stars.appendChild(st);
+            }
+            card.appendChild(stars);
+            card.appendChild(el("blockquote", "", "\u201C" + rv.text + "\u201D"));
+            var who = el("div", "who");
+            who.appendChild(el("strong", "", rv.name));
+            var meta = [rv.location, rv.date].filter(Boolean).join(" \u00B7 ");
+            if (meta) who.appendChild(document.createTextNode(meta));
+            card.appendChild(who);
+            list.appendChild(card);
+            shown++;
+          });
+          if (shown) { list.hidden = false; empty.hidden = true; }
+        })
+        .catch(function () {});
+    })();
   </script>
 </body>
 </html>
