@@ -11,6 +11,7 @@
   <meta property="og:description" content="Sell your vacant land fast for a fair cash offer. No fees, no commissions, close on your timeline. SGRE Solutions buys land as-is." />
   <meta property="og:url" content="https://sgresolutions.com/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SGRE Solutions" />
   <meta property="og:image" content="https://sgresolutions.com/logo.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -498,20 +499,22 @@
         "isPartOf": {"@type": "WebSite", "name": "SGRE Solutions", "url": "https://sgresolutions.com/"}
       },
       {
-        "@type": "RealEstateAgent",
+        "@type": ["RealEstateAgent", "LocalBusiness"],
         "@id": "https://sgresolutions.com/#business",
         "name": "SGRE Solutions LLC",
         "url": "https://sgresolutions.com/",
         "image": "https://sgresolutions.com/logo.png",
         "telephone": "+1-786-382-3874",
         "email": "sgresolutions1@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Miami",
-          "addressRegion": "FL",
-          "addressCountry": "US"
-        },
-        "areaServed": {"@type": "Country", "name": "United States"},
+        "areaServed": [
+          {"@type": "State", "name": "Arizona", "address": {"@type": "PostalAddress", "addressRegion": "AZ", "addressCountry": "US"}},
+          {"@type": "State", "name": "Alabama", "address": {"@type": "PostalAddress", "addressRegion": "AL", "addressCountry": "US"}},
+          {"@type": "State", "name": "California", "address": {"@type": "PostalAddress", "addressRegion": "CA", "addressCountry": "US"}},
+          {"@type": "State", "name": "Florida", "address": {"@type": "PostalAddress", "addressRegion": "FL", "addressCountry": "US"}},
+          {"@type": "State", "name": "Georgia", "address": {"@type": "PostalAddress", "addressRegion": "GA", "addressCountry": "US"}},
+          {"@type": "State", "name": "North Carolina", "address": {"@type": "PostalAddress", "addressRegion": "NC", "addressCountry": "US"}},
+          {"@type": "State", "name": "Tennessee", "address": {"@type": "PostalAddress", "addressRegion": "TN", "addressCountry": "US"}}
+        ],
         "description": "Sell your vacant land fast for a fair cash offer. No fees, no commissions, close on your timeline. SGRE Solutions buys land as-is.",
         "priceRange": "Cash offers on vacant land"
       },
@@ -547,7 +550,7 @@
           {
             "@type": "Question",
             "name": "Where do you buy land?",
-            "acceptedAnswer": {"@type": "Answer", "text": "Anywhere in the United States. We’re based in Miami, FL and buy land nationwide, including in Arizona, Florida, North Carolina, Georgia, Tennessee, Alabama, California, Virginia, and West Virginia."}
+            "acceptedAnswer": {"@type": "Answer", "text": "We buy vacant land in Arizona, Alabama, California, Florida, Georgia, North Carolina and Tennessee. If your land is somewhere else, you can still send it in and we will tell you whether it is a fit."}
           },
           {
             "@type": "Question",
@@ -570,7 +573,7 @@
       <nav class="nav-links">
         <a href="#how">How it works</a>
         <a href="#about">About</a>
-        <a href="#areas">Areas we buy</a>
+        <a href="#areas">Where we buy</a>
         <a href="#bought">Recently bought</a>
         <a href="#reviews">Reviews</a>
         <a href="#compare">Compare</a>
@@ -762,12 +765,12 @@
           <span class="eyebrow"><span class="dot"></span> About us</span>
           <h2>About SGRE Solutions</h2>
           <p class="muted" style="margin-top:1rem;">
-            SGRE Solutions LLC started in Miami, Florida in 2021 out of a simple love for real estate. To us, land is a blank canvas: whatever someone can imagine, a piece of land can make real. We started this company to help landowners turn property they no longer want into cash, so that land can go on to become something new.
+            SGRE Solutions LLC is a land buyer built on a simple love for real estate. To us, land is a blank canvas: whatever someone can imagine, a piece of land can make real. We started this company to help landowners turn property they no longer want into cash, so that land can go on to become something new.
           </p>
           <p class="muted" style="margin-top:.85rem;">
-            Our mission is to make selling land simple, fair, and stress-free. We pay cash and cover all closing costs and fees, so what we offer is what you get. We buy vacant land anywhere in the United States, from small lots to large acreage, and we work through complicated situations. Title issues, probate, inherited property, and back taxes are all things we handle every day.
+            Our mission is to make selling land simple, fair, and stress-free. We pay cash and cover all closing costs and fees, so what we offer is what you get. We buy vacant land in Arizona, Alabama, California, Florida, Georgia, North Carolina and Tennessee, from small lots to large acreage, and we work through complicated situations. Title issues, probate, inherited property, and back taxes are all things we handle every day.
           </p>
-          <p style="margin-top:.85rem;color:var(--gold);font-weight:700;">Based in Miami, FL. Buying land nationwide.</p>
+          <p style="margin-top:.85rem;color:var(--gold);font-weight:700;">Buying vacant land in Arizona, Alabama, California, Florida, Georgia, North Carolina and Tennessee.</p>
           <div style="margin-top:1.5rem;">
             <a class="btn" href="#offer">Request a cash offer</a>
           </div>
@@ -819,64 +822,52 @@
     <section id="areas">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow"><span class="dot"></span> Areas we buy</span>
-          <h2 style="margin-top:.6rem;">Areas we buy</h2>
-          <p>We buy vacant land nationwide. These pages cover the states where we are actively looking at lots and acreage. If your land is somewhere else in the U.S., you can still request an offer — we buy land across the country.</p>
+          <span class="eyebrow"><span class="dot"></span> Where we buy</span>
+          <h2 style="margin-top:.6rem;">Where we buy</h2>
+          <p>We buy vacant land in these seven states. Each page covers the counties where we are actively looking at lots and acreage. If your land is somewhere else, you can still request an offer and we will tell you whether it is a fit.</p>
         </div>
         <div class="areas-grid">
-          <a class="area-card" href="sell-land-arizona/">
+          <a class="area-card" href="sell-land-arizona.html">
             <span class="eyebrow"><span class="dot"></span> AZ</span>
             <h3>Sell land in Arizona</h3>
-            <p>Desert lots and rural acreage in Mohave, Pima, Pinal, Yuma, Navajo, and across the state.</p>
+            <p>Desert lots and rural acreage in Mohave, Pinal, Pima, Yavapai, Yuma and Maricopa counties.</p>
             <span class="go">See the Arizona page →</span>
           </a>
-          <a class="area-card" href="sell-land-florida/">
+          <a class="area-card" href="sell-land-florida.html">
             <span class="eyebrow"><span class="dot"></span> FL</span>
             <h3>Sell land in Florida</h3>
-            <p>Platted lots and inland acreage across Florida, from the Gulf Coast to North Florida.</p>
+            <p>Platted lots and acreage in Sarasota, Lee, Marion, Citrus and Putnam counties, plus North Port, Port Charlotte, Palm Bay and Palm Coast.</p>
             <span class="go">See the Florida page →</span>
           </a>
-          <a class="area-card" href="sell-land-north-carolina/">
+          <a class="area-card" href="sell-land-north-carolina.html">
             <span class="eyebrow"><span class="dot"></span> NC</span>
             <h3>Sell land in North Carolina</h3>
-            <p>Wooded tracts, lots, and farmland in the Piedmont, on the coast, and in rural NC.</p>
+            <p>Lots, wooded tracts and acreage in Surry, Onslow, Catawba, Brunswick, New Hanover, Franklin and Johnston counties.</p>
             <span class="go">See the North Carolina page →</span>
           </a>
-          <a class="area-card" href="sell-land-georgia/">
+          <a class="area-card" href="sell-land-georgia.html">
             <span class="eyebrow"><span class="dot"></span> GA</span>
             <h3>Sell land in Georgia</h3>
-            <p>Lots, timber, and rural acreage in south Georgia, Middle Georgia, and across the state.</p>
+            <p>Lots, timberland and acreage in Ware, Wayne, McIntosh, Lowndes, Glynn, Walton and other Georgia counties.</p>
             <span class="go">See the Georgia page →</span>
           </a>
-          <a class="area-card" href="sell-land-tennessee/">
+          <a class="area-card" href="sell-land-tennessee.html">
             <span class="eyebrow"><span class="dot"></span> TN</span>
             <h3>Sell land in Tennessee</h3>
-            <p>Wooded tracts, farms, and rural lots in East Tennessee and across the state.</p>
+            <p>Lots, wooded tracts and acreage in Monroe, Roane, Putnam and Sullivan counties.</p>
             <span class="go">See the Tennessee page →</span>
           </a>
-          <a class="area-card" href="sell-land-alabama/">
+          <a class="area-card" href="sell-land-alabama.html">
             <span class="eyebrow"><span class="dot"></span> AL</span>
             <h3>Sell land in Alabama</h3>
-            <p>Rural lots and acreage in Tuscaloosa, Lee, Calhoun, and other Alabama counties.</p>
+            <p>Lots, wooded tracts and acreage in Tuscaloosa, Lee, Lauderdale and Baldwin counties.</p>
             <span class="go">See the Alabama page →</span>
           </a>
-          <a class="area-card" href="sell-land-california/">
+          <a class="area-card" href="sell-land-california.html">
             <span class="eyebrow"><span class="dot"></span> CA</span>
             <h3>Sell land in California</h3>
-            <p>Foothill and inland parcels in Placer, San Bernardino, and other parts of California.</p>
+            <p>Lots and acreage in Calaveras, Nevada and Riverside counties.</p>
             <span class="go">See the California page →</span>
-          </a>
-          <a class="area-card" href="sell-land-virginia/">
-            <span class="eyebrow"><span class="dot"></span> VA</span>
-            <h3>Sell land in Virginia</h3>
-            <p>Farms, woods, and rural lots in Franklin, Montgomery, Appomattox, and across Virginia.</p>
-            <span class="go">See the Virginia page →</span>
-          </a>
-          <a class="area-card" href="sell-land-west-virginia/">
-            <span class="eyebrow"><span class="dot"></span> WV</span>
-            <h3>Sell land in West Virginia</h3>
-            <p>Mountain and valley acreage in Berkeley, Raleigh, and other West Virginia counties.</p>
-            <span class="go">See the West Virginia page →</span>
           </a>
         </div>
         <p class="county-pages-note" style="margin-top:1.6rem;color:var(--muted);">County pages for places we are actively looking at lots:</p>
@@ -906,11 +897,6 @@
           <a href="sell-land-navajo-county-az/">Navajo County, AZ</a>
           <a href="sell-land-placer-county-ca/">Placer County, CA</a>
           <a href="sell-land-san-bernardino-county-ca/">San Bernardino County, CA</a>
-          <a href="sell-land-franklin-county-va/">Franklin County, VA</a>
-          <a href="sell-land-montgomery-county-va/">Montgomery County, VA</a>
-          <a href="sell-land-appomattox-county-va/">Appomattox County, VA</a>
-          <a href="sell-land-raleigh-county-wv/">Raleigh County, WV</a>
-          <a href="sell-land-berkeley-county-wv/">Berkeley County, WV</a>
           <a href="sell-land-harnett-county-nc/">Harnett County, NC</a>
           <a href="sell-land-onslow-county-nc/">Onslow County, NC</a>
           <a href="sell-land-surry-county-nc/">Surry County, NC</a>
@@ -931,13 +917,13 @@
         <div class="section-head">
           <span class="eyebrow"><span class="dot"></span> Recently bought</span>
           <h2>Land we&rsquo;ve recently bought</h2>
-          <p>Small lots, package deals, and big acreage, all across the country.</p>
+          <p>Small lots, package deals, and big acreage, across the states we serve.</p>
         </div>
         <div class="bought-grid">
           <article class="bought"><span class="tag">Closed Sept 2026</span><h3>2 vacant lots</h3><p>Ocala, FL</p><p>A couple wanted a quick, simple sale. We paid $28,000 cash and covered all of the closing costs.</p><a class="hud-link" href="ocala-hud-purchase.png" target="_blank" rel="noopener"><img src="ocala-hud-purchase.png" alt="Redacted HUD-1 settlement statement for the Ocala, FL purchase, $28,000, closed Sept 14, 2026" loading="lazy" style="width:100%;margin-top:.8rem;border-radius:10px;border:1px solid rgba(255,255,255,.15)"><span style="display:block;margin-top:.4rem;font-size:.85rem;color:#7fe0a6">View the closing statement (names redacted)</span></a></article>
           <article class="bought"><span class="tag">Closed Nov 2025</span><h3>Vacant lot</h3><p>Fort Walton Beach, FL</p><p>We bought this lot from the owner for cash and closed through Experienced Title &amp; Escrow.</p><a class="hud-link" href="fort-walton-beach-hud.png" target="_blank" rel="noopener"><img src="fort-walton-beach-hud.png" alt="Redacted HUD-1 settlement statement for the Fort Walton Beach, FL lot, closed Nov 13, 2025" loading="lazy" style="width:100%;margin-top:.8rem;border-radius:10px;border:1px solid rgba(255,255,255,.15)"><span style="display:block;margin-top:.4rem;font-size:.85rem;color:#7fe0a6">View the closing statement (names redacted)</span></a></article>
         </div>
-        <p style="margin-top:1.2rem;text-align:center;color:var(--muted);font-weight:600;">&hellip;and many more across the country.</p>
+        <p style="margin-top:1.2rem;text-align:center;color:var(--muted);font-weight:600;">&hellip;and many more across the states we serve.</p>
       </div>
     </section>
 
@@ -1037,7 +1023,7 @@
           </details>
           <details>
             <summary>Where do you buy land?</summary>
-            <p>Anywhere in the United States. We&rsquo;re based in Miami, FL and buy land nationwide, including in <a href="sell-land-arizona/" style="color:var(--accent);">Arizona</a>, <a href="sell-land-florida/" style="color:var(--accent);">Florida</a>, <a href="sell-land-north-carolina/" style="color:var(--accent);">North Carolina</a>, <a href="sell-land-georgia/" style="color:var(--accent);">Georgia</a>, <a href="sell-land-tennessee/" style="color:var(--accent);">Tennessee</a>, <a href="sell-land-alabama/" style="color:var(--accent);">Alabama</a>, <a href="sell-land-california/" style="color:var(--accent);">California</a>, <a href="sell-land-virginia/" style="color:var(--accent);">Virginia</a>, and <a href="sell-land-west-virginia/" style="color:var(--accent);">West Virginia</a>.</p>
+            <p>We buy vacant land in <a href="sell-land-arizona.html" style="color:var(--accent);">Arizona</a>, <a href="sell-land-alabama.html" style="color:var(--accent);">Alabama</a>, <a href="sell-land-california.html" style="color:var(--accent);">California</a>, <a href="sell-land-florida.html" style="color:var(--accent);">Florida</a>, <a href="sell-land-georgia.html" style="color:var(--accent);">Georgia</a>, <a href="sell-land-north-carolina.html" style="color:var(--accent);">North Carolina</a>, and <a href="sell-land-tennessee.html" style="color:var(--accent);">Tennessee</a>. If your land is somewhere else, you can still send it in and we will tell you whether it is a fit.</p>
           </details>
           <details>
             <summary>Is there any obligation if I ask for an offer?</summary>
@@ -1067,7 +1053,7 @@
           <div>
             <strong>SGRE Solutions LLC</strong>
             We buy land for cash.<br />
-            Based in Miami, FL. Buying land nationwide.
+            Buying vacant land in Arizona, Alabama, California, Florida, Georgia, North Carolina and Tennessee.
           </div>
         </div>
         <div class="footer-col">
@@ -1077,16 +1063,14 @@
           <a href="#offer">Request a cash offer</a>
         </div>
         <div class="footer-col">
-          <h3>Areas we buy</h3>
-          <a href="sell-land-arizona/">Arizona</a>
-          <a href="sell-land-florida/">Florida</a>
-          <a href="sell-land-north-carolina/">North Carolina</a>
-          <a href="sell-land-georgia/">Georgia</a>
-          <a href="sell-land-tennessee/">Tennessee</a>
-          <a href="sell-land-alabama/">Alabama</a>
-          <a href="sell-land-california/">California</a>
-          <a href="sell-land-virginia/">Virginia</a>
-          <a href="sell-land-west-virginia/">West Virginia</a>
+          <h3>Where we buy</h3>
+          <a href="sell-land-arizona.html">Arizona</a>
+          <a href="sell-land-florida.html">Florida</a>
+          <a href="sell-land-north-carolina.html">North Carolina</a>
+          <a href="sell-land-georgia.html">Georgia</a>
+          <a href="sell-land-tennessee.html">Tennessee</a>
+          <a href="sell-land-alabama.html">Alabama</a>
+          <a href="sell-land-california.html">California</a>
         </div>
       </div>
       <div class="footer-bottom">
